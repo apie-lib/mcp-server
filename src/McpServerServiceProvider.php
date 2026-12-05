@@ -28,9 +28,9 @@ class McpServerServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\McpServer\RunMcpServerCommand::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'console.command',
               ),
             )
@@ -82,9 +82,9 @@ class McpServerServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\McpServer\Controllers\RemoteMcpController::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'controller.service_arguments',
               ),
             )
@@ -103,9 +103,9 @@ class McpServerServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\McpServer\RouteDefinitions\McpServerRouteDefinitionProvider::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'apie.common.route_definition',
               ),
             )
