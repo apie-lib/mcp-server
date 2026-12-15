@@ -30,11 +30,12 @@ class InMemoryTransport implements Transport
         if (!$this->isRunning) {
             throw new StopRunnerException('Transport is not running');
         }
-        $res = array_shift($this->messages) ?: null;
         if (empty($this->messages)) {
             $this->isRunning = false;
+            throw new StopRunnerException('No more messages');
         }
-        return $res;
+
+        return array_shift($this->messages);
     }
 
     /**

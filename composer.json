@@ -19,16 +19,13 @@
       "Apie\\Tests\\McpServer\\": "tests/"
     }
   },
-  "conflict": {
-    "logiscape/mcp-sdk-php": "^1.5"
-  },
   "require": {
     "php": ">=8.4",
     "apie/common": "self.version",
     "apie/core": "self.version",
     "apie/schema-generator": "self.version",
     "devizzent/cebe-php-openapi": "^1.1.5",
-    "logiscape/mcp-sdk-php": "^1.4.0",
+    "logiscape/mcp-sdk-php": "^2.0.4",
     "symfony/console": "^7.2|^8.0"
   },
   "require-dev": {

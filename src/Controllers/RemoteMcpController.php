@@ -78,7 +78,7 @@ class RemoteMcpController
         return new Response(
             $hadError ? 500 : $result->getStatusCode(),
             $result->getHeaders(),
-            Stream::create($result->getBody())
+            Stream::create($result->getBody() ?? '')
         );
     }
 }
