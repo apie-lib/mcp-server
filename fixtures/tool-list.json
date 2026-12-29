@@ -10,11 +10,13 @@
                 "properties": {
                     "id": {
                         "type": "string",
-                        "nullable": true,
-                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                        "format": "userwithaddressidentifier",
+                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                        "nullable": true
                     },
                     "password": {
                         "type": "string",
+                        "format": "password",
                         "pattern": "^(?=(.*[a-z]){1,})(?=(.*[A-Z]){1,})(?=(.*[0-9]){1,})(?=(.*[\\!@#\\$%\\^&\\*\\-_\\+\\.]){1,})[a-zA-Z0-9\\!@#\\$%\\^&\\*\\-_\\+\\.]{6,42}$"
                     },
                     "address": {
@@ -25,37 +27,37 @@
                             "zipcode",
                             "city"
                         ],
-                        "description": "Represents an address which can verify if the zipcode is correct with some API call",
                         "properties": {
                             "street": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "streetNumber": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "zipcode": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "city": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             }
-                        }
+                        },
+                        "description": "Represents an address which can verify if the zipcode is correct with some API call"
                     }
                 }
             },
@@ -82,14 +84,16 @@
                 "properties": {
                     "id": {
                         "type": "string",
+                        "format": "orderidentifier",
                         "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                     },
                     "optionalTags": {
                         "type": "array",
-                        "nullable": true,
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "nullable": true,
+                        "uniqueItems": true
                     },
                     "orderLines": {
                         "type": "array",
@@ -102,14 +106,17 @@
                             "properties": {
                                 "id": {
                                     "type": "string",
+                                    "format": "orderlineidentifier",
                                     "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                 },
                                 "price": {
                                     "type": "string",
+                                    "format": "price",
                                     "pattern": "^-?([0-9]|[1-9][0-9]*)\\.[0-9]{2}$"
                                 }
                             }
-                        }
+                        },
+                        "uniqueItems": true
                     }
                 }
             },
@@ -221,6 +228,7 @@
                 "properties": {
                     "password": {
                         "type": "string",
+                        "format": "password",
                         "pattern": "^(?=(.*[a-z]){1,})(?=(.*[A-Z]){1,})(?=(.*[0-9]){1,})(?=(.*[\\!@#\\$%\\^&\\*\\-_\\+\\.]){1,})[a-zA-Z0-9\\!@#\\$%\\^&\\*\\-_\\+\\.]{6,42}$"
                     },
                     "id": {
@@ -250,10 +258,11 @@
                 "properties": {
                     "optionalTags": {
                         "type": "array",
-                        "nullable": true,
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "nullable": true,
+                        "uniqueItems": true
                     },
                     "id": {
                         "type": "string"
@@ -457,10 +466,12 @@
                             "properties": {
                                 "id": {
                                     "type": "string",
+                                    "format": "orderlineidentifier",
                                     "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                                 },
                                 "price": {
                                     "type": "string",
+                                    "format": "price",
                                     "pattern": "^-?([0-9]|[1-9][0-9]*)\\.[0-9]{2}$"
                                 }
                             }
@@ -495,6 +506,7 @@
                 "properties": {
                     "id": {
                         "type": "string",
+                        "format": "orderlineidentifier",
                         "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
                     }
                 }
@@ -574,6 +586,7 @@
                 "properties": {
                     "password": {
                         "type": "string",
+                        "format": "password",
                         "pattern": "^(?=(.*[a-z]){1,})(?=(.*[A-Z]){1,})(?=(.*[0-9]){1,})(?=(.*[\\!@#\\$%\\^&\\*\\-_\\+\\.]){1,})[a-zA-Z0-9\\!@#\\$%\\^&\\*\\-_\\+\\.]{6,42}$"
                     },
                     "address": {
@@ -584,37 +597,37 @@
                             "zipcode",
                             "city"
                         ],
-                        "description": "Represents an address which can verify if the zipcode is correct with some API call",
                         "properties": {
                             "street": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "streetNumber": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "zipcode": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             },
                             "city": {
-                                "type": "string",
-                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database",
-                                "minLength": 0,
                                 "maxLength": 65535,
-                                "example": "Lorem Ipsum"
+                                "minLength": 0,
+                                "type": "string",
+                                "example": "Lorem Ipsum",
+                                "description": "Any text with a maximum length of 65535 characters that fit in a TEXT field in a database"
                             }
-                        }
+                        },
+                        "description": "Represents an address which can verify if the zipcode is correct with some API call"
                     }
                 }
             },
@@ -639,19 +652,19 @@
                 ],
                 "properties": {
                     "animalType": {
-                        "type": "string",
-                        "nullable": false,
                         "enum": [
                             "cow",
                             "elephant",
                             "fish"
                         ],
-                        "format": "enum"
+                        "type": "string",
+                        "nullable": false
                     },
                     "id": {
                         "type": "string",
-                        "nullable": true,
-                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                        "format": "animalidentifier",
+                        "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                        "nullable": true
                     },
                     "hasMilk": {
                         "type": "boolean",
@@ -666,7 +679,7 @@
                         "nullable": false
                     }
                 },
-                "anyOf": [
+                "oneOf": [
                     {
                         "type": "object",
                         "required": [
@@ -674,17 +687,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "cow"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "hasMilk": {
                                 "type": "boolean",
@@ -699,17 +712,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "elephant"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "starving": {
                                 "type": "boolean",
@@ -724,17 +737,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "fish"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "poisonous": {
                                 "type": "boolean",
@@ -742,7 +755,15 @@
                             }
                         }
                     }
-                ]
+                ],
+                "discriminator": {
+                    "propertyName": "animalType",
+                    "mapping": {
+                        "cow": "#/components/schemas/Cow-post",
+                        "elephant": "#/components/schemas/Elephant-post",
+                        "fish": "#/components/schemas/Fish-post"
+                    }
+                }
             },
             "description": "Creates an instance of Animal",
             "_meta": {
@@ -852,6 +873,7 @@
                 "properties": {
                     "password": {
                         "type": "string",
+                        "format": "password",
                         "pattern": "^(?=(.*[a-z]){1,})(?=(.*[A-Z]){1,})(?=(.*[0-9]){1,})(?=(.*[\\!@#\\$%\\^&\\*\\-_\\+\\.]){1,})[a-zA-Z0-9\\!@#\\$%\\^&\\*\\-_\\+\\.]{6,42}$"
                     },
                     "id": {
@@ -895,7 +917,7 @@
                         "type": "string"
                     }
                 },
-                "anyOf": [
+                "oneOf": [
                     {
                         "type": "object",
                         "required": [
@@ -903,17 +925,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "cow"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "hasMilk": {
                                 "type": "boolean",
@@ -928,17 +950,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "elephant"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "starving": {
                                 "type": "boolean",
@@ -953,17 +975,17 @@
                         ],
                         "properties": {
                             "animalType": {
-                                "type": "string",
-                                "nullable": false,
                                 "enum": [
                                     "fish"
                                 ],
-                                "format": "enum"
+                                "type": "string",
+                                "nullable": false
                             },
                             "id": {
                                 "type": "string",
-                                "nullable": true,
-                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                                "format": "animalidentifier",
+                                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                                "nullable": true
                             },
                             "poisonous": {
                                 "type": "boolean",
@@ -971,7 +993,15 @@
                             }
                         }
                     }
-                ]
+                ],
+                "discriminator": {
+                    "propertyName": "animalType",
+                    "mapping": {
+                        "cow": "#/components/schemas/Cow-post",
+                        "elephant": "#/components/schemas/Elephant-post",
+                        "fish": "#/components/schemas/Fish-post"
+                    }
+                }
             },
             "description": "Modifies an instance of Animal",
             "_meta": {

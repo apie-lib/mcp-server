@@ -64,7 +64,8 @@ class McpServerServiceProvider extends ServiceProvider
                     $app->make(\Apie\Core\ContextBuilders\ContextBuilderFactory::class),
                     $app->make(\Apie\SchemaGenerator\SchemaGenerator::class),
                     $app->make(\Apie\Core\BoundedContext\BoundedContextHashmap::class),
-                    $app->make(\Apie\Common\ActionDefinitionProvider::class)
+                    $app->make(\Apie\Common\ActionDefinitionProvider::class),
+                    $app->make(\Apie\McpServer\SchemaFilter\SchemaFilterInterface::class)
                 );
             }
         );
@@ -129,6 +130,23 @@ class McpServerServiceProvider extends ServiceProvider
         );
         $this->app->bind(\Mcp\Server\Transport\Http\SessionStoreInterface::class, \Mcp\Server\Transport\Http\FileSessionStore::class);
         
+        $this->registerSingleton(
+            \Apie\McpServer\Factory\SchemaFilterFactory::class,
+            function ($app) {
+                return new \Apie\McpServer\Factory\SchemaFilterFactory(
+                
+                );
+            }
+        );
+        $this->registerSingleton(
+            \Apie\McpServer\SchemaFilter\SchemaFilterInterface::class,
+            function ($app) {
+                return $this->app->make(\Apie\McpServer\Factory\SchemaFilterFactory::class)->create(
+                
+                );
+                
+            }
+        );
         
     }
 }

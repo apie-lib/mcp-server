@@ -7,6 +7,7 @@ use Apie\Common\ContextBuilderFactory;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Fixtures\BoundedContextFactory;
 use Apie\Fixtures\Entities\UserWithAutoincrementKey;
+use Apie\McpServer\SchemaFilter\NoFilter;
 use Apie\McpServer\Tool\ToolFactory;
 use Apie\SchemaGenerator\ComponentsBuilderFactory;
 use Apie\SchemaGenerator\SchemaGenerator;
@@ -27,6 +28,7 @@ class ToolFactoryTest extends TestCase
             new SchemaGenerator(ComponentsBuilderFactory::createComponentsBuilderFactory()),
             $hashmap,
             new ActionDefinitionProvider(new ServiceLocator([])),
+            new NoFilter()
         );
         $actual = $testItem->createCreateObjectTool(new CreateResourceActionDefinition(
             new ReflectionClass(UserWithAutoincrementKey::class),
@@ -44,6 +46,7 @@ class ToolFactoryTest extends TestCase
             new SchemaGenerator(ComponentsBuilderFactory::createComponentsBuilderFactory()),
             $hashmap,
             new ActionDefinitionProvider(new ServiceLocator([])),
+            new NoFilter()
         );
         $fixturePath = __DIR__ . '/../../fixtures/tool-list.json';
         $actual = json_encode($testItem->createList(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);

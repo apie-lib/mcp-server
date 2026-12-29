@@ -24,6 +24,7 @@ services:
       - '@Apie\SchemaGenerator\SchemaGenerator'
       - '@Apie\Core\BoundedContext\BoundedContextHashmap'
       - '@Apie\Common\ActionDefinitionProvider'
+      - '@Apie\McpServer\SchemaFilter\SchemaFilterInterface'
 
   Apie\McpServer\Controllers\RemoteMcpController:
     arguments:
@@ -53,6 +54,10 @@ services:
   Mcp\Server\Transport\Http\SessionStoreInterface:
     alias: Mcp\Server\Transport\Http\FileSessionStore
 
+  Apie\McpServer\Factory\SchemaFilterFactory:
+
+  Apie\McpServer\SchemaFilter\SchemaFilterInterface:
+    factory: [ '@Apie\McpServer\Factory\SchemaFilterFactory', 'create' ]
 when@test:
   services:
     Mcp\Server\Transport\Http\SessionStoreInterface:

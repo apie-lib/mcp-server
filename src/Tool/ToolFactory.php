@@ -26,6 +26,7 @@ use Apie\Core\Datalayers\ApieDatalayer;
 use Apie\Core\Datalayers\ApieDatalayerWithFilters;
 use Apie\Core\Identifiers\KebabCaseSlug;
 use Apie\Core\Metadata\MetadataFactory;
+use Apie\McpServer\SchemaFilter\SchemaFilterInterface;
 use Apie\SchemaGenerator\SchemaGenerator;
 use cebe\openapi\spec\Schema;
 use Mcp\Types\ListToolsResult;
@@ -34,24 +35,6 @@ use Mcp\Types\ToolInputSchema;
 
 class ToolFactory
 {
-    private const ALLOWED_FIELD_NAMES = [
-        'required',
-        'title',
-        'description',
-        'nullable',
-        'minItems',
-        'maxItems',
-        'minProperties',
-        'maxProperties',
-        'minLength',
-        'maxLength',
-        'pattern',
-        'example',
-        'default',
-        'minimum',
-        'maximum'
-    ];
-
     private const MAPPER = [
         CreateResourceActionDefinition::class => 'createCreateObjectTool',
         ReplaceResourceActionDefinition::class => 'createCreateObjectTool',
@@ -67,7 +50,8 @@ class ToolFactory
         private readonly ContextBuilderFactory $contextBuilder,
         private readonly SchemaGenerator $schemaGenerator,
         private readonly BoundedContextHashmap $boundedContextHashmap,
-        private readonly ActionDefinitionProvider $actionDefinitionProvider
+        private readonly ActionDefinitionProvider $actionDefinitionProvider,
+        private readonly SchemaFilterInterface $schemaFilter
     ) {
     }
 
@@ -151,76 +135,14 @@ class ToolFactory
     }
 
     /**
-     * @see https://ai.google.dev/api/caching#Schema
-     * @param array<string, mixed>|Schema|stdClass $property
-     * @return array<string, mixed>
-     */
-    private function filterProperty(array|Schema|\stdClass $property): array
-    {
-        if ($property instanceof Schema) {
-            $property = (array) $property->getSerializableData();
-        }
-        if ($property instanceof \stdClass) {
-            $property = (array) $property;
-        }
-        $filtered = [
-            'type' => $property['type'] ?? 'object',
-        ];
-        foreach (self::ALLOWED_FIELD_NAMES as $fieldName) {
-            if (isset($property[$fieldName])) {
-                $filtered[$fieldName] = $property[$fieldName];
-            }
-        }
-        // Gemini API only supports date-time and enum as formats and fail with 400 bad request otherwise.
-        if (isset($property['format']) && $property['format'] === 'date-time') {
-            $filtered['format'] = 'date-time';
-        }
-        if (isset($property['enum'])) {
-            $filtered['enum'] = $property['enum'];
-            $filtered['format'] = 'enum';
-        }
-
-        if ($filtered['type'] === 'object') {
-            $filtered['properties'] = [];
-            foreach ($property['properties'] ?? [] as $key => $subProperty) {
-                $filtered['properties'][$key] = $this->filterProperty($subProperty);
-            }
-            if (empty($filtered['properties'])) {
-                unset($filtered['properties']);
-            }
-        }
-        if ($filtered['type'] === 'array' && isset($property['items'])) {
-            $filtered['items'] = $this->filterProperty($property['items'] ?? []);
-        }
-        if (isset($property['anyOf'])) {
-            $filtered['anyOf'] = [];
-            foreach ($property['anyOf'] as $key => $subProperty) {
-                $filtered['anyOf'][$key] = $this->filterProperty($subProperty);
-            }
-        } elseif (isset($property['oneOf'])) {
-            $filtered['anyOf'] = [];
-            foreach ($property['oneOf'] as $key => $subProperty) {
-                $filtered['anyOf'][$key] = $this->filterProperty($subProperty);
-            }
-        } elseif (isset($property['allOf'])) {
-            $filtered['anyOf'] = [];
-            foreach ($property['allOf'] as $key => $subProperty) {
-                $filtered['anyOf'][$key] = $this->filterProperty($subProperty);
-            }
-        }
-
-        return $filtered;
-    }
-
-    /**
-     * Gemini API is quite strict what it supports and our JSON schema is too accurate.
+     * Some AI API's are quite strict what they support and our JSON schema is too accurate.
      * We have to strip details because of it.
      *
      * @param array<string, mixed> $input
      */
     public function toToolInputSchema(array $input): ToolInputSchema
     {
-        $filtered = $this->filterProperty($input);
+        $filtered = $this->schemaFilter->filter($input);
         return ToolInputSchema::fromArray(
             $filtered
         );

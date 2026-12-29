@@ -10,6 +10,7 @@ use Apie\Fixtures\BoundedContextFactory;
 use Apie\Fixtures\TestHelpers\TestWithInMemoryDatalayer;
 use Apie\McpServer\Factory\InlineRunnerFactory;
 use Apie\McpServer\RunMcpServerCommand;
+use Apie\McpServer\SchemaFilter\NoFilter;
 use Apie\McpServer\Tool\ToolFactory;
 use Apie\McpServer\Tool\ToolRunner;
 use Apie\SchemaGenerator\ComponentsBuilderFactory;
@@ -94,6 +95,7 @@ class RunMcpServerCommandTest extends TestCase
                 new SchemaGenerator(ComponentsBuilderFactory::createComponentsBuilderFactory()),
                 $hashmap,
                 new ActionDefinitionProvider(new ServiceLocator([])),
+                new NoFilter()
             ),
             new ToolRunner(
                 $contextBuilder,
